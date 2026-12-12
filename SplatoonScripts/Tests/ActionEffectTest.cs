@@ -27,8 +27,8 @@ public unsafe class ActionEffectTest : SplatoonScript
         if(set.Source is IPlayerCharacter pc)
         {
             PluginLog.Information($"""
-                Cast
-                {set.Header.ActionType} @ {set.Header.ActionID}
+                Cast {set.Action?.Name}
+                type: {set.Header.ActionType} @ id: {set.Header.ActionID}
                 """);
         }
     }

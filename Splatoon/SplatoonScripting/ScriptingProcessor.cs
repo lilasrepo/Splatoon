@@ -413,6 +413,7 @@ internal unsafe static partial class ScriptingProcessor
                                                         var newPath = Path.Combine(dir, $"{instance.InternalData.Name}.cs");
                                                         instance.InternalData.Path = newPath;
                                                         File.WriteAllText(newPath, result.code, Encoding.UTF8);
+                                                        instance.InternalData.ReloadOverrides();
                                                         DuoLog.Debug($"Script installed to {newPath}");
                                                     }
                                                     else if(rewrite)
@@ -810,6 +811,21 @@ internal unsafe static partial class ScriptingProcessor
                     Scripts[i].OnActorControl(sourceId, command, p1, p2, p3, p4, p5, p6, p7, p8, targetId, replaying);
                 }
                 catch(Exception e) { Scripts[i].LogError(e, nameof(SplatoonScript.OnActorControl)); }
+            }
+        }
+    }
+
+    internal static void OnActionEffectApplied(ActionEffectSet set, int targetIndex, ActionEffectResult result)
+    {
+        for(var i = 0; i < Scripts.Count; i++)
+        {
+            if(Scripts[i].IsEnabled)
+            {
+                try
+                {
+                    Scripts[i].OnActionEffectApplied(set, targetIndex, result);
+                }
+                catch(Exception e) { Scripts[i].LogError(e, nameof(SplatoonScript.OnActionEffectApplied)); }
             }
         }
     }

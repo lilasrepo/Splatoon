@@ -90,6 +90,19 @@ internal partial class CGui
                 }
                 ImGuiComponents.HelpMarker("Configure screen zones where Splatoon will draw its elements".Loc());
                 ImGui.Checkbox($"Draw Splatoon's element under other plugins elements and windows".Loc(), ref P.Config.SplatoonLowerZ);
+                ImGui.SetNextItemWidth(150f);
+                if(ImGuiEx.SliderFloat("Text overlays global scale", ref P.Config.OverlayFontScale, 0.5f, 5f))
+                {
+                    P.Config.OverlayFontScale = P.Config.OverlayFontScale.ValidateRange(0.5f, 5f).RoundTo(1);
+                }
+                ImGui.SameLine();
+                if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Check, "Apply"))
+                {
+                    S.CustomFontManager.Dispose();
+                    S.CustomFontManager = new();
+                }
+                ImGui.SameLine();
+                ImGuiEx.Text($"Fonts ready: {S.CustomFontManager.Fonts.Values.Count(x => x.Available)}/{S.CustomFontManager.Fonts.Count}");
             })
 
             .Section("Attention Color".Loc())
@@ -122,7 +135,7 @@ internal partial class CGui
                     ImGui.SameLine();
                     ImGui.SetNextItemWidth(100f);
                     ImGuiEx.SliderInt("Num rows", ref this.DemoRows, 1, 8);
-                    S.AttentionOverlayWindow.Title = "Attention window";
+                    var title = "Attention window";
                     $"""
                         Configure this window so it does not interferes with UI.
                         Current size: {S.AttentionOverlayWindow.TableSize:F0}
@@ -132,7 +145,7 @@ internal partial class CGui
                         In auctor venenatis sodales. 
                         Fusce venenatis pharetra purus vel pharetra. 
                         Interdum et malesuada fames ac ante ipsum primis in faucibus.
-                    """.Split("\n").Take(this.DemoRows).Each(x => S.AttentionOverlayWindow.ActionQueueCommand.Add((() => ImGuiEx.Text(x), true)));
+                    """.Split("\n").Take(this.DemoRows).Each(x => S.AttentionOverlayWindow.ActionQueueCommand.Add(new(title, () => ImGuiEx.Text(x), true)));
                 }
                 ImGuiEx.Text("Window screen position:");
                 ImGui.Indent();
