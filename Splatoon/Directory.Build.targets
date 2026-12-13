@@ -1,0 +1,8 @@
+<Project>
+  <!-- TC-only: ship the zh-TW language file. Kept out of Splatoon.csproj, which refreshes take from upstream. -->
+  <ItemGroup>
+    <None Update="LanguageChineseTraditional.ini">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
