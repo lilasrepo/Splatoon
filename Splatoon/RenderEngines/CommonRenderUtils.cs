@@ -32,8 +32,7 @@ public static unsafe class CommonRenderUtils
         {
             ret = ret.Replace("$OBJECTID", $"{go.EntityId.Format()}")
             .Replace("$DATAID", $"{go.DataId.Format()}")
-            // TODO(api13): GameObject.GimmickId is not in CS 6966 (game 7.20).
-            .Replace("$GIMMICKID", "")
+            .Replace("$GIMMICKID", $"{(*(uint*)(go.Address + 0x80)).Format()}") // porting-note(api13): GameObject.GimmickId, between LayoutId and BaseId; CS 6966 does not name it
             .Replace("$ESTATE", $"{go.Struct()->EventState.ToInt().Format()}")
             .Replace("$EVENTID", $"{go.Struct()->EventId.Id.ToInt().Format()}")
             .Replace("$HITBOXR", $"{go.HitboxRadius:F1}")
@@ -46,17 +45,15 @@ public static unsafe class CommonRenderUtils
             .Replace("$MSTATUS", $"{(*(int*)(go.Address + 0x104)).Format()}");
             if(go is IEventObj eobj)
             {
-                // TODO(api13): IEventObj.AnimationId is API15-only.
                 ret = ret
-                .Replace("$ANIMATIONID", "");
+                .Replace("$ANIMATIONID", $"{eobj.AnimationId.Format()}");
             }
             if(go.IsBattleChara(out var chr))
             {
-                // TODO(api13): IBattleChara.ModelId / .StatusLoop are API15-only.
                 ret = ret
-                .Replace("$MODELID", "")
+                .Replace("$MODELID", $"{chr.ModelId.Format()}")
                 .Replace("$NAMEID", $"{chr.NameId.Format()}")
-                .Replace("$STLP", "")
+                .Replace("$STLP", $"{chr.StatusLoop.Format()}")
                 .Replace("$TETHER", $"{chr.Struct()->Vfx.Tethers.ToArray().Where(x => x.Id != 0).Select(x => $"{x.Id}").Print(",")}")
                 .Replace("$TRANSFORM", $"{((int)chr.GetTransformationID()).Format()}");
                 if(ret.Contains("$STREM:"))

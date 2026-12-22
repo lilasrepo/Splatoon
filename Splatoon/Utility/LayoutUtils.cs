@@ -105,8 +105,7 @@ public static unsafe class LayoutUtils
 
     public static bool CheckAnimationId(Element e, IEventObj eobj)
     {
-        // TODO(api13): IEventObj.AnimationId is API15-only. Always treat as "no match" so the AnimationId filter is a no-op.
-        return false == !e.AnimationInverted;
+        return e.AnimationIds.Contains(eobj.AnimationId) == !e.AnimationInverted;
     }
 
     public static bool IsTetherMatches(Element e, IGameObject obj)

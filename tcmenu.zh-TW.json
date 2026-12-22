@@ -1,0 +1,16 @@
+{
+  "project": "Splatoon",
+  "hook": {
+    "file": "Splatoon/Splatoon.cs",
+    "after": "public Splatoon(IDalamudPluginInterface pluginInterface)\n    {",
+    "expr": "pluginInterface"
+  },
+  "Punchline": {
+    "en": "Redefining FFXIV navigation with unlimited, precise waymarks.",
+    "zh": "數量不限、位置精準的標記，重新定義 FFXIV 的導引方式。"
+  },
+  "Description": {
+    "en": "Splatoon is a powerful accessibility tool. It revolutionizes gameplay with its custom waymark system, offering the ability to create unlimited grouped waymarks, labels, and actor indicators with exacting pixel precision. This feature empowers players by making crucial objects and events more visually discernible, thereby facilitating quicker reactions. However, it's important to note that the plugin does not come pre-loaded with presets. Players have the freedom to craft their own or import existing ones, offering a personalized touch to their gaming experience.",
+    "zh": "Splatoon 是功能強大的輔助工具。它的自訂標記系統可以建立數量不限的標記群組、文字標籤與角色指示，位置精準到像素，讓重要的物件與事件更容易看清楚，幫助你更快反應。請注意，本 plugin 不附帶任何預設標記，你可以自行製作，或匯入現有的標記。"
+  }
+}

@@ -122,7 +122,7 @@ public unsafe class Splatoon : IDalamudPlugin
     internal static Dictionary<string, uint> NameNpcIDs = [];
     internal MapEffectProcessor mapEffectProcessor;
     internal TetherProcessor TetherProcessor;
-    // internal ObjectEffectProcessor ObjectEffectProcessor; // TODO(api13): processor disabled (game-7.5 hook signature)
+    internal ObjectEffectProcessor ObjectEffectProcessor;
     internal HttpClient HttpClient;
     internal PinnedElementEdit PinnedElementEditWindow;
     internal RenderableZoneSelector RenderableZoneSelector;
@@ -326,7 +326,7 @@ public unsafe class Splatoon : IDalamudPlugin
     }
 
     public Splatoon(IDalamudPluginInterface pluginInterface)
-    {
+    { TcMenu.Init(pluginInterface);
         P = this;
         Svc.Init(pluginInterface);
 #if CUSTOMCS

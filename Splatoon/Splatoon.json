@@ -15,7 +15,7 @@
 		"DownloadLinkUpdate": "https://love.puni.sh/plugins/Splatoon/latest.zip",
 		"DownloadLinkTesting": "https://love.puni.sh/plugins/Splatoon/latest.zip",
 		"AcceptsFeedback": true,
-		"IconUrl": "https://love.puni.sh/resources/splatoon.png",
+		"IconUrl": "https://raw.githubusercontent.com/lilasrepo/Splatoon/main/Splatoon/res/icon.png",
 		"DalamudApiLevel": 13
 }
 

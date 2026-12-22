@@ -14,19 +14,15 @@ public unsafe class LogHooks
 {
     private LogHooks()
     {
-        // porting-note: EzSignatureHelper.Initialize would scan for "40 53 57 48 81 EC ?? ?? ?? ?? 48 8B FA 8B D1"
-        // (game 7.5 ActorCast hook); this sig has no game-7.1 equivalent that we've identified.
-        // Skipping the init keeps Splatoon loading without the spammy "can't find signature" exception.
-        // Side effect: ScriptingProcessor.OnStartingCast / Projection.LastCast won't update from ActorCast packets;
-        // both can still be driven from the (working) IBattleChara cast-info polling path.
-        // EzSignatureHelper.Initialize(this);
+        EzSignatureHelper.Initialize(this);
     }
 
-    private delegate nint ActorCastDelegate(uint sourceId, nint packetPtr);
+    private delegate void ActorCastDelegate(uint sourceId, nint packetPtr);
 
-    // [EzHook("40 53 57 48 81 EC ?? ?? ?? ?? 48 8B FA 8B D1")]
+    // porting-note(api13): upstream takes this address from CS PacketDispatcher.HandleActorCastPacket, absent from CS 6966; same signature, one match on TC client 2026.11.05
+    [EzHook("40 53 57 48 81 EC ?? ?? ?? ?? 48 8B FA 8B")]
     private EzHook<ActorCastDelegate> ActorCastHook;
-    private nint ActorCastDetour(uint sourceId, nint packetPtr)
+    private void ActorCastDetour(uint sourceId, nint packetPtr)
     {
         try
         {
@@ -44,6 +40,6 @@ public unsafe class LogHooks
         {
             e.Log();
         }
-        return ActorCastHook.Original(sourceId, packetPtr);
+        ActorCastHook.Original(sourceId, packetPtr);
     }
 }
