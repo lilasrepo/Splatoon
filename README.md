@@ -1,54 +1,53 @@
-# Splatoon（繁中移植版 · TC13） / Traditional-Chinese Port
+# Splatoon（繁中服移植版）
 
-> 用無限、精準的標記重新定義 FFXIV 的導航。<br>
-> Redefining FFXIV navigation with unlimited, precise waymarks.
+在遊戲畫面上繪製自訂的標記、範圍與文字，讓重要的物件和機制更容易看清楚。
 
-**繁體中文**：這是 **[Splatoon](https://github.com/PunishXIV/Splatoon)** 的繁體中文客戶端移植版，對應 **FFXIV 7.20 / yanmucorp Dalamud API13（.NET 9）**。本專案僅做相容性移植，**非官方、非原作維護**；所有原始功能與設計著作權歸原作者 **NightmareXIV**。
+這是 [PunishXIV/Splatoon](https://github.com/PunishXIV/Splatoon) 的非官方移植版，供繁體中文版 FFXIV 使用。所有插件的安裝方式和說明請看[插件總覽](https://github.com/lilasrepo/DalamudPlugins#readme)。
 
-**English**: A Traditional-Chinese-client port of **[Splatoon](https://github.com/PunishXIV/Splatoon)** targeting **FFXIV 7.20 / yanmucorp Dalamud API13 (.NET 9)**. Compatibility port only — **unofficial and not maintained by the original author**. All original work © **NightmareXIV**.
+## 功能
+
+- 標記數量不限，可以分組管理
+- 可標示地點、角色、物件與技能範圍
+- 可匯入別人分享的標記與腳本
+
+## 安裝
+
+1. 在遊戲內輸入 `/xlsettings`，切到「實驗性功能」分頁。
+2. 在「自訂插件存放庫」貼上下面的網址，按 **+**，再儲存。
+
+   ```
+   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
+   ```
+
+3. 輸入 `/xlplugins`，搜尋 **Splatoon** 並安裝。
+
+## 使用方式
+
+輸入 `/splatoon` 開啟設定，自己建立標記，或匯入現成的標記。插件本身不附帶任何標記。
+
+| 指令 | 說明 |
+|---|---|
+| `/splatoon` | 開啟設定 |
+| `/splatoon enable <名稱>` | 啟用指定的標記組 |
+| `/splatoon disable <名稱>` | 停用指定的標記組 |
+| `/splatoon toggle <名稱>` | 切換指定的標記組 |
+| `/sf <文字>` | 標示名稱含有這段文字的物件 |
+
+## 繁中版差異
+
+- 介面語言要在插件自己的設定裡選，不會跟著 Dalamud 切換：選「ChineseTraditional」。
+
+## 問題回報
+
+請到 [DalamudPlugins 的 Issues](https://github.com/lilasrepo/DalamudPlugins/issues) 回報，**不要回報給原作者**。
+
+## 原作者與授權
+
+- 原作者：NightmareXIV
+- 原始 repo：[PunishXIV/Splatoon](https://github.com/PunishXIV/Splatoon)
+- 授權依原始 repo 為準，著作權屬於原作者。
+- 使用第三方插件可能違反遊戲規範，請自行評估並承擔風險。
 
 ---
 
-## 這是什麼 / About
-
-強大的輔助工具，提供自訂標記系統：可建立無限數量的分組標記、文字標籤與角色指示物，並達到像素級精準度，讓關鍵物件與事件更容易辨識、反應更快。本身不附帶預設（preset），需自行建立或匯入。
-
-A powerful accessibility tool with a custom waymark system — unlimited grouped waymarks, labels and actor indicators with pixel precision, making key objects and events easier to see and react to. Ships with no presets; create or import your own.
-
-## 安裝 / Installation
-
-**繁體中文**
-1. 使用 **XIVTCLauncher** 啟動繁體中文客戶端。
-2. 遊戲內輸入 `/xlsettings` → 切到 **Experimental** 分頁 → **Custom Plugin Repositories（自訂插件庫）**。
-3. 貼上下列網址並按 **+** 儲存：
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. 輸入 `/xlplugins`，搜尋 **Splatoon (TC13)** → 安裝 → 啟用。
-
-**English**
-1. Launch the Traditional-Chinese client with **XIVTCLauncher**.
-2. In-game, type `/xlsettings` → **Experimental** tab → **Custom Plugin Repositories**.
-3. Add this URL and save with **+**:
-   ```
-   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
-   ```
-4. Type `/xlplugins`, search **Splatoon (TC13)** → Install → Enable.
-
-## 對應版本 / Compatibility
-
-| 項目 / Item | 版本 / Version |
-|---|---|
-| 遊戲 / Game | FFXIV 7.20（繁中客戶端 / TC client） |
-| Dalamud | yanmucorp API13（.NET 9） |
-| 移植自上游 / Ported from upstream | v3.9.2.3 |
-
-## 原作與授權 / Credits & License
-
-本專案 fork 自 **[PunishXIV/Splatoon](https://github.com/PunishXIV/Splatoon)**，授權沿用上游；所有原始功能著作權歸 **NightmareXIV**。<br>
-Forked from **[PunishXIV/Splatoon](https://github.com/PunishXIV/Splatoon)**. License follows upstream; all original work © **NightmareXIV**.
-
-## 免責聲明 / Disclaimer
-
-第三方插件，使用風險自負。**移植相關問題請回報到本 repo 的 Issues，請勿打擾上游原作者。**<br>
-Third-party plugin — use at your own risk. **For port-specific issues please open an Issue here; do not contact the upstream author.**
+**English**: Unofficial port of [PunishXIV/Splatoon](https://github.com/PunishXIV/Splatoon) for the Traditional Chinese FFXIV client. All original work belongs to its authors. Please report problems with this port [here](https://github.com/lilasrepo/DalamudPlugins/issues), not to the original authors.
